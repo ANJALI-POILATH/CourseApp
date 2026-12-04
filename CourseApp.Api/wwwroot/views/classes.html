@@ -1,0 +1,38 @@
+<p class="error" role="alert" ng-if="vm.error">{{vm.error}}</p>
+<p class="success" ng-if="vm.success">{{vm.success}}</p>
+
+<section class="card">
+    <h2>Classes</h2>
+    <form name="classForm" class="row" ng-submit="classForm.$valid && vm.add()" novalidate>
+        <label>New class name <input type="text" ng-model="vm.newName" maxlength="50" placeholder="Grade 10 - A" required></label>
+        <button type="submit" ng-disabled="classForm.$invalid">Add class</button>
+    </form>
+    <table>
+        <thead><tr><th>Class</th><th>Students</th><th>Actions</th></tr></thead>
+        <tbody>
+            <tr ng-repeat="item in vm.classes track by item.classId">
+                <td>{{item.name}}</td>
+                <td>{{item.studentCount}}</td>
+                <td><button type="button" class="delete" ng-click="vm.remove(item)">Delete</button></td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="card">
+    <h2>Which class is each student in?</h2>
+    <table>
+        <thead><tr><th>Student</th><th>Class</th></tr></thead>
+        <tbody>
+            <tr ng-repeat="student in vm.students track by student.userId">
+                <td>{{student.name}}</td>
+                <td>
+                    <select aria-label="Class for {{student.name}}" ng-model="student.classId" ng-change="vm.assign(student)"
+                            ng-options="item.classId as item.name for item in vm.classes">
+                        <option value="">No class</option>
+                    </select>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>

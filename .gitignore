@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+node_modules/
+publish/
+publish-applicationhost.config
+TestResults/
+
+# Holds the JWT signing key - never commit it
+appsettings.Development.json

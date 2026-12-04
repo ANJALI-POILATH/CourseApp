@@ -1,0 +1,39 @@
+﻿<p class="error" role="alert" ng-if="vm.error">{{vm.error}}</p>
+
+<section class="card">
+    <h2>{{vm.editingId ? 'Edit ' + vm.form.designation.toLowerCase() : 'Add teacher or student'}}</h2>
+    <form name="userForm" ng-submit="userForm.$valid && vm.save()" novalidate>
+        <label>Name <input type="text" ng-model="vm.form.name" maxlength="100" required></label>
+        <label>Date of birth <input type="date" ng-model="vm.form.dateOfBirth" required></label>
+        <label>Email <input type="email" ng-model="vm.form.email" required></label>
+        <label ng-if="!vm.editingId">Designation
+            <select ng-model="vm.form.designation" required>
+                <option value="Student">Student</option>
+                <option value="Teacher">Teacher</option>
+            </select>
+        </label>
+        <label ng-if="!vm.editingId">Password (at least 8 characters)
+            <input type="password" ng-model="vm.form.password" ng-minlength="8" maxlength="100" required>
+        </label>
+        <button type="submit" ng-disabled="userForm.$invalid">{{vm.editingId ? 'Update' : 'Add'}}</button>
+        <button type="button" ng-if="vm.editingId" ng-click="vm.cancel()">Cancel</button>
+    </form>
+</section>
+
+<section class="card" ng-repeat="role in ['Teacher', 'Student']">
+    <h2>{{role}}s</h2>
+    <table>
+        <thead><tr><th>Name</th><th>Email</th><th>Date of birth</th><th>Actions</th></tr></thead>
+        <tbody>
+            <tr ng-repeat="user in vm.users | filter:{ designation: role } track by user.userId">
+                <td>{{user.name}}</td>
+                <td>{{user.email}}</td>
+                <td>{{user.dateOfBirth.substring(0, 10)}}</td>
+                <td>
+                    <button type="button" class="edit" ng-click="vm.edit(user)">Edit</button>
+                    <button type="button" class="delete" ng-click="vm.remove(user)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>

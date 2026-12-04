@@ -1,0 +1,40 @@
+<p class="error" role="alert" ng-if="vm.error">{{vm.error}}</p>
+
+<section class="card" id="course-form" ng-if="vm.canManage">
+    <h2>{{vm.editingId ? 'Edit course' : 'Add course'}}</h2>
+    <form name="courseForm" ng-submit="courseForm.$valid && vm.save()" novalidate>
+        <label>Code <input type="text" ng-model="vm.form.courseCode" maxlength="20" required></label>
+        <label>Title <input type="text" ng-model="vm.form.title" maxlength="150" required></label>
+        <label>Description <input type="text" ng-model="vm.form.description" maxlength="500"></label>
+        <label>Credits (1-10) <input type="number" ng-model="vm.form.credits" min="1" max="10" required></label>
+        <button type="submit" ng-disabled="courseForm.$invalid">{{vm.editingId ? 'Update' : 'Add'}}</button>
+        <button type="button" ng-if="vm.editingId" ng-click="vm.cancel()">Cancel</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Courses</h2>
+    <p ng-if="!vm.courses.length">No courses yet.</p>
+    <table ng-if="vm.courses.length">
+        <thead>
+            <tr>
+                <th>Code</th><th>Title</th><th>Description</th><th>Credits</th><th>Teacher</th>
+                <th ng-if="vm.canManage">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="course in vm.courses track by course.courseId">
+                <td>{{course.courseCode}}</td>
+                <td>{{course.title}}</td>
+                <td>{{course.description}}</td>
+                <td>{{course.credits}}</td>
+                <td>{{course.teacherName || 'Not assigned'}}</td>
+                <td ng-if="vm.canManage">
+                    <a ng-if="vm.canTeach(course)" href="#!/courses/{{course.courseId}}">Manage class</a>
+                    <button type="button" class="edit" ng-click="vm.edit(course)">Edit</button>
+                    <button type="button" class="delete" ng-click="vm.remove(course)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>

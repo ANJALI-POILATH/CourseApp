@@ -1,0 +1,68 @@
+<p class="error" role="alert" ng-if="vm.error">{{vm.error}}</p>
+<p class="success" ng-if="vm.success">{{vm.success}}</p>
+<p><a href="#!/courses">Back to courses</a></p>
+<h2>{{vm.course.courseCode}} {{vm.course.title}}</h2>
+
+<section class="card" ng-if="vm.isAdmin">
+    <h2>Teacher</h2>
+    <select aria-label="Teacher" ng-model="vm.course.teacherId" ng-change="vm.assignTeacher()"
+            ng-options="t.userId as t.name for t in vm.teachers">
+        <option value="">Not assigned</option>
+    </select>
+</section>
+
+<section class="card">
+    <h2>Enrolled students</h2>
+    <div class="row">
+        <label>Add a student
+            <select ng-model="vm.studentId" ng-options="s.userId as s.name for s in vm.roster.available">
+                <option value="">Choose...</option>
+            </select>
+        </label>
+        <button type="button" ng-disabled="!vm.studentId" ng-click="vm.enroll()">Enroll</button>
+    </div>
+    <p ng-if="!vm.roster.enrolled.length">No students enrolled yet.</p>
+    <table>
+        <tbody>
+            <tr ng-repeat="student in vm.roster.enrolled track by student.userId">
+                <td>{{student.name}}</td>
+                <td><button type="button" class="delete" ng-click="vm.unenroll(student)">Remove</button></td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="card" ng-if="vm.roster.enrolled.length">
+    <h2>Attendance</h2>
+    <label>Date <input type="date" ng-model="vm.date" ng-change="vm.loadAttendance()"></label>
+    <table>
+        <thead><tr><th>Student</th><th>Present</th></tr></thead>
+        <tbody>
+            <tr ng-repeat="row in vm.attendance track by row.studentId">
+                <td>{{row.name}}</td>
+                <td><input type="checkbox" aria-label="{{row.name}} present" ng-model="row.isPresent"></td>
+            </tr>
+        </tbody>
+    </table>
+    <button type="button" ng-disabled="!vm.date" ng-click="vm.saveAttendance()">Save attendance</button>
+</section>
+
+<section class="card" ng-if="vm.roster.enrolled.length">
+    <h2>Marks</h2>
+    <form name="marksForm" ng-submit="marksForm.$valid && vm.saveMarks()" novalidate>
+        <label>Exam name
+            <input type="text" ng-model="vm.exam.name" ng-model-options="{ updateOn: 'blur' }" ng-change="vm.loadMarks()" maxlength="50" required>
+        </label>
+        <label>Maximum marks <input type="number" ng-model="vm.exam.max" min="1" max="1000" required></label>
+        <table>
+            <thead><tr><th>Student</th><th>Score</th></tr></thead>
+            <tbody>
+                <tr ng-repeat="row in vm.marks track by row.studentId">
+                    <td>{{row.name}}</td>
+                    <td><input type="number" aria-label="Score for {{row.name}}" ng-model="row.score" min="0" max="{{vm.exam.max}}" step="any"></td>
+                </tr>
+            </tbody>
+        </table>
+        <button type="submit" ng-disabled="marksForm.$invalid">Save marks</button>
+    </form>
+</section>

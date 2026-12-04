@@ -1,0 +1,21 @@
+<p class="error" role="alert" ng-if="vm.error">{{vm.error}}</p>
+<h2>My report</h2>
+<p ng-if="vm.report">Class: {{vm.report.className || 'Not assigned'}}</p>
+<p ng-if="vm.report && !vm.report.courses.length">You are not enrolled in any course yet.</p>
+
+<section class="card" ng-repeat="course in vm.report.courses">
+    <h2>{{course.courseCode}} {{course.title}}</h2>
+    <p>Attendance: <strong>{{vm.percent(course)}}</strong>
+        <span ng-if="course.daysTotal">({{course.daysPresent}} of {{course.daysTotal}} days)</span>
+    </p>
+    <p ng-if="!course.marks.length">No marks yet.</p>
+    <table ng-if="course.marks.length">
+        <thead><tr><th>Exam</th><th>Score</th></tr></thead>
+        <tbody>
+            <tr ng-repeat="mark in course.marks">
+                <td>{{mark.examName}}</td>
+                <td>{{mark.score}} / {{mark.maxScore}}</td>
+            </tr>
+        </tbody>
+    </table>
+</section>

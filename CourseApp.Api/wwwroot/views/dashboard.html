@@ -1,0 +1,20 @@
+<p class="error" role="alert" ng-if="vm.error">{{vm.error}}</p>
+<h2>Welcome, {{vm.name}}</h2>
+
+<div class="tiles" ng-if="vm.summary">
+    <div class="card tile"><strong>{{vm.summary.students}}</strong>Students</div>
+    <div class="card tile"><strong>{{vm.summary.teachers}}</strong>Teachers</div>
+    <div class="card tile"><strong>{{vm.summary.courses}}</strong>Courses</div>
+    <div class="card tile"><strong>{{vm.summary.classes}}</strong>Classes</div>
+    <div class="card tile"><strong>{{vm.summary.notices}}</strong>Notices</div>
+</div>
+
+<section class="card">
+    <h2>Latest notices</h2>
+    <p ng-if="!vm.notices.length">No notices yet.</p>
+    <article ng-repeat="notice in vm.notices">
+        <h3>{{notice.title}}</h3>
+        <p class="body">{{notice.body}}</p>
+        <small>{{notice.postedByName}}, {{notice.postedAt | date:'mediumDate'}}</small>
+    </article>
+</section>

@@ -1,0 +1,9 @@
+<section class="card narrow">
+    <h2>Log in</h2>
+    <p class="error" role="alert" ng-if="vm.error">{{vm.error}}</p>
+    <form name="loginForm" ng-submit="loginForm.$valid && vm.login()" novalidate>
+        <label>Email <input type="email" ng-model="vm.credentials.email" required></label>
+        <label>Password <input type="password" ng-model="vm.credentials.password" required></label>
+        <button type="submit" ng-disabled="loginForm.$invalid">Log in</button>
+    </form>
+</section>
